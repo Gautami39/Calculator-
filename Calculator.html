@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #result {
+      width: 200px;
+      height: 40px;
+      font-size: 20px;
+      text-align: right;
+      margin-bottom: 20px;
+      border: 2px solid #333;
+      border-radius: 5px;
+    }
+    button {
+      width: 45px;
+      height: 45px;
+      margin: 5px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #4caf50;
+      color: white;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .operator { background-color: #2196f3; }
+    .equal { background-color: #ff9800; }
+    .clear { background-color: #f44336; }
+  </style>
+</head>
+<body>
+  <h2>Calculator</h2>
+  <input type="text" id="result" readonly>
+  <br>
+
+  <!-- Row 1 -->
+  <button onclick="append('1')">1</button>
+  <button onclick="append('2')">2</button>
+  <button onclick="append('3')">3</button>
+  <button class="operator" onclick="append('+')">+</button>
+  <br>
+
+  <!-- Row 2 -->
+  <button onclick="append('4')">4</button>
+  <button onclick="append('5')">5</button>
+  <button onclick="append('6')">6</button>
+  <button class="operator" onclick="append('-')">-</button>
+  <br>
+
+  <!-- Row 3 -->
+  <button onclick="append('7')">7</button>
+  <button onclick="append('8')">8</button>
+  <button onclick="append('9')">9</button>
+  <button class="operator" onclick="append('*')">*</button>
+  <br>
+
+  <!-- Row 4 -->
+  <button onclick="append('0')">0</button>
+  <button onclick="append('.')">.</button>
+  <button class="equal" onclick="calculate()">=</button>
+  <button class="operator" onclick="append('/')">/</button>
+  <br><br>
+
+  <!-- Clear button -->
+  <button class="clear" onclick="clearResult()">C</button>
+
+  <script>
+    function append(value) {
+      document.getElementById('result').value += value;
+    }
+
+    function clearResult() {
+      document.getElementById('result').value = '';
+    }
+
+    function calculate() {
+      let res = document.getElementById('result');
+      try {
+        res.value = eval(res.value);  // evaluates the expression
+      } catch {
+        res.value = 'Error';         // if invalid expression
+      }
+    }
+  </script>
+</body>
+</html>
